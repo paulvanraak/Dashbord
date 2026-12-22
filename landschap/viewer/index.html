@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="nl"><head><meta charset="utf-8"><title>Pad door Nederland</title>
+<meta name="claude:search" content="Interactief 3D-landschap: een wit pad met 140 gouden stapstenen door een gestileerd Nederland in oranje, marineblauw en cyaan. De bezoeker swipet van steen naar steen, kijkt rond of vliegt vrij met een joystick langs een dorpskerk, kathedraal, haven, tuibrug, molens, grachtenpanden, Domtoren en vuurtoren.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;700;800&display=swap">
+<style>
+*{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden;overscroll-behavior:none;user-select:none;-webkit-user-select:none;background:#d9a99a;font:500 16px/1.4 Rubik,system-ui,sans-serif;color:#fff;-webkit-tap-highlight-color:transparent}
+canvas{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}canvas:active{cursor:grabbing}
+:root{--t:env(safe-area-inset-top,0px);--b:env(safe-area-inset-bottom,0px)}
+button{font:inherit;color:inherit;border:0;cursor:pointer;min-width:44px;height:44px}button:focus-visible{outline:3px solid #ff6a13;outline-offset:2px}
+.ui{position:fixed;z-index:2}
+h1{top:0;left:50%;transform:translateX(-50%);margin:0;padding:calc(10px + var(--t)) 20px 11px;background:#ff6a13;border-radius:0 0 10px 10px;font-size:18px;font-weight:800;line-height:1.05;text-align:center;white-space:nowrap}
+#n{top:calc(14px + var(--t));left:14px;height:44px;padding:0 18px 0 12px;display:flex;align-items:center;gap:10px;background:#07357f;border-radius:22px;box-shadow:0 3px 0 #04225a;font-weight:800;font-size:18px;font-variant-numeric:tabular-nums}
+#n i{width:24px;height:14px;border-radius:4px;background:#f3b63f;border:3px solid #ffdb85;box-shadow:0 5px 0 #0f5cb0}
+#m{top:calc(14px + var(--t));right:14px;background:#fff;color:#07357f;border-radius:50%;box-shadow:0 2px 6px #0003;display:grid;place-items:center}
+#l{top:calc(68px + var(--t));right:14px;width:min(290px,calc(100vw - 28px));max-height:calc(100dvh - 170px - var(--t) - var(--b));overflow:auto;background:#fff;border-radius:16px;padding:8px;box-shadow:0 8px 30px #0b1c4a40}
+#l[hidden]{display:none}#l button{display:flex;justify-content:space-between;width:100%;align-items:center;background:none;color:#07357f;padding:0 12px;border-radius:10px;font-weight:700}
+#l button:hover,#l button[aria-current=true]{background:#e4eefb}#l span{color:#b04300;font-variant-numeric:tabular-nums}
+#c{bottom:calc(18px + var(--b));left:50%;transform:translateX(-50%);display:flex;gap:8px;padding:6px;background:#07357f;border-radius:30px;box-shadow:0 3px 0 #04225a}
+#c button{background:none;border-radius:22px;padding:0 14px;font-weight:700;white-space:nowrap}#c button:hover{background:#0f5cb0}#c #f{background:#ff6a13}#c button[aria-pressed=true]{background:#fff;color:#07357f}
+#w{inset:0;z-index:5;background:#07357f;display:grid;place-content:center;justify-items:center;gap:18px;text-align:center;padding:24px;transition:opacity .6s}
+#w b{font-size:clamp(32px,7vw,52px);font-weight:800;line-height:1.05}#w div{width:min(300px,70vw);height:12px;border-radius:6px;background:#04225a;overflow:hidden}#w div i{display:block;height:100%;width:0;background:#f3b63f}
+#j,#ud{display:none;touch-action:none;user-select:none;-webkit-user-select:none;bottom:calc(92px + var(--b))}.fly #j{display:grid;place-items:center}.fly #ud{display:grid;gap:10px}.fly #c button:not(#v),.fly #n{display:none}.fly #c #v{background:#ff6a13;border-radius:22px;padding:0 20px}
+#j{left:22px;width:124px;height:124px;border-radius:50%;background:#07357fb0;border:3px solid #fff}#j i{width:52px;height:52px;border-radius:50%;background:#ff6a13;pointer-events:none}
+#ud{right:22px}#ud button{width:58px;height:58px;border-radius:50%;background:#07357f;border:3px solid #fff;display:grid;place-items:center;touch-action:none}#ud button:active{background:#ff6a13}
+#t{top:calc(72px + var(--t));left:50%;transform:translateX(-50%);width:max-content;max-width:calc(100vw - 32px);background:#07357f;padding:10px 16px;border-radius:14px;text-align:center}#t[hidden]{display:none}
+@media(max-width:560px){h1{display:none}#c{gap:2px}#c button{padding:0 12px;font-size:15px}#f span{display:none}}
+</style></head><body>
+<h1 class="ui">Pad door Nederland</h1>
+<div class="ui" id="n" aria-live="polite"><i></i><span id="k">1 / 140</span></div>
+<button class="ui" id="m" aria-label="Plaatsen" aria-expanded="false"><svg width="20" height="16" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M2 2h16M2 8h16M2 14h16"/></svg></button>
+<nav class="ui" id="l" hidden></nav>
+<div class="ui" id="c"><button id="p" aria-label="Vorige steen">Terug</button><button id="f">Volgende<span> steen</span></button><button id="a" aria-pressed="false">Wandel</button><button id="v">Vlieg</button></div>
+<div class="ui" id="j" role="application" aria-label="Joystick om te vliegen"><i></i></div>
+<div class="ui" id="ud"><button id="up" aria-label="Omhoog"><svg width="22" height="14" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l8-8 8 8"/></svg></button><button id="dn" aria-label="Omlaag"><svg width="22" height="14" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3l8 8 8-8"/></svg></button></div>
+<div class="ui" id="t" role="status" hidden></div>
+<div class="ui" id="w"><b>Pad door Nederland</b><div><i id="g"></i></div><span id="q">Landschap laden</span></div>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/"}}</script>
+<script type="module" src="viewer.js"></script>
+</body></html>
