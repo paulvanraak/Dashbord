@@ -24,7 +24,7 @@ def pstate(n,t):
             if n=='pcb': k=1-eo(u)
             o=[c*k for c in O]; r=[c*k for c in R]; vis=(t>=T-D) or (n in HOVER and t>=6)
             if n in HOVER and t<T-D: o[2]+=.25*math.sin(t*5+len(n))
-        elif t-T<.3: o[2]-=.12*math.sin((t-T)/.3*math.pi)*(1 if O[2]>=0 else -1)*(n not in('batt',))
+        elif t-T<.3: o[2]-=.12*math.sin((t-T)/.3*math.pi)*(1 if O[2]>=0 else -1)*(n not in('batt','back'))
     for p,m in PRESS:
         if m==n and abs(t-p)<.1: o[2]-=.3*math.cos((t-p)/.1*math.pi/2)
     if n=='switch': o[0]+=.76*sm((t-10.9)/.1) if t>=2 else .76

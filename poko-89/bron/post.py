@@ -9,7 +9,7 @@ FL={2:.6,12:.75,20:.55,22:.6}
 def comp(f):
     t=f/30; im=Image.open(f'{S}/out/{f:04d}.png').convert('RGB')
     if t<2:
-        for L,t0,x,y in((A,0,60,130),(B,.5,170,345)):
+        for L,t0,x,y in((A,0,60,130),(B,.5,85,345)):
             if t>=t0:
                 k=max(0,1-(t-t0)/.13) if t0 else 0; z=1+.5*k*k; l=L.resize((int(L.width*z),int(L.height*z)),Image.BICUBIC) if k else L; im.paste(l,(int(x-(l.width-L.width)/2),int(y-(l.height-L.height)/2)),l)
     a=0
